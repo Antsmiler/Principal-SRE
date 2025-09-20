@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  logsentinel:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - LOGSENTINEL_CONFIG=config.yml
+  demo-logs:
+    image: python:3.11-slim
+    volumes:
+      - ./scripts:/scripts
+    command: python /scripts/generate_demo_logs.py /app/demo.log

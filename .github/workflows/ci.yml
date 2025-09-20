@@ -1,0 +1,34 @@
+name: CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install .[dev]
+      - name: Lint
+        run: |
+          pip install black ruff isort
+          black --check src tests
+          ruff src tests
+          isort --check-only src tests
+      - name: Test
+        run: pytest --cov=src
+      - name: Build wheel
+        run: python -m build
+      - name: Build Docker image
+        run: docker build -t logsentinel .
+      - name: Push Docker image
+        if: github.ref == 'refs/heads/main'
+        run: echo "Docker push step placeholder"

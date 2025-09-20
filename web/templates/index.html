@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">LogSentinel Dashboard</h1>
+<div id="live-tail">
+    <h2 class="text-xl font-semibold mb-2">Watchers</h2>
+    <div hx-get="/api/watchers" hx-trigger="load" hx-target="#watchers-list" hx-swap="innerHTML">
+        <ul id="watchers-list">
+            <li>Loading...</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

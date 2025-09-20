@@ -1,0 +1,13 @@
+[Unit]
+Description=LogSentinel Log Monitoring Service
+After=network.target
+
+[Service]
+Type=simple
+User=logsentinel
+WorkingDirectory=/opt/logsentinel
+ExecStart=/usr/local/bin/logsentinel run --config /opt/logsentinel/config.yml
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,42 @@
+watchers:
+  - name: nginx_logs
+    path: /var/log/nginx/*.log
+    parser: nginx
+    rules:
+      - error_rate
+      - anomaly_detection
+    anomaly_detection:
+      enabled: true
+      zscore: 2.5
+
+rules:
+  - id: error_rate
+    type: threshold
+    pattern: "ERROR"
+    window: "1m"
+    threshold: 5
+    alert: slack
+  - id: anomaly_detection
+    type: anomaly
+    pattern: "ERROR"
+    window: "10m"
+    zscore: 2.5
+    alert: teams
+
+alerts:
+  slack:
+    webhook_url: "https://hooks.slack.com/services/..."
+    template: "Alert: {message}"
+    cooldown: 60
+  email:
+    smtp_host: "smtp.example.com"
+    smtp_port: 587
+    username: "user@example.com"
+    password: "secret"
+    to: "alerts@example.com"
+    template: "Alert: {message}"
+    cooldown: 120
+  teams:
+    webhook_url: "https://outlook.office.com/webhook/..."
+    template: "Alert: {message}"
+    cooldown: 90
